@@ -1,0 +1,55 @@
+﻿<Window x:Class="PoGame.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ぽこっとリバーシ（5×5）"
+        Width="980" Height="780"
+        MinWidth="880" MinHeight="700"
+        WindowStartupLocation="CenterScreen"
+        Background="#F7F4EC"
+        FontFamily="Yu Gothic UI, Meiryo, sans-serif">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- 年配の方にも見やすい共通ヘッダー -->
+        <Border Grid.Row="0" Background="#2C3E50" Padding="20,14">
+            <DockPanel LastChildFill="False">
+                <TextBlock DockPanel.Dock="Left"
+                           Text="ぽこっとリバーシ（5×5）"
+                           FontSize="26"
+                           FontWeight="Bold"
+                           Foreground="White"
+                           VerticalAlignment="Center" />
+
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button x:Name="MuteButton"
+                            Content="🔊 音声：オン"
+                            FontSize="18"
+                            FontWeight="Bold"
+                            Padding="16,8"
+                            Margin="0,0,12,0"
+                            Background="#ECF0F1"
+                            Foreground="#1E242B"
+                            Cursor="Hand"
+                            Click="MuteButton_Click" />
+
+                    <Button x:Name="HomeButton"
+                            Content="最初の画面へ戻る"
+                            FontSize="18"
+                            FontWeight="Bold"
+                            Padding="16,8"
+                            Background="#F39C12"
+                            Foreground="#1E242B"
+                            Cursor="Hand"
+                            Visibility="Collapsed"
+                            Click="HomeButton_Click" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- 画面コンテンツ表示領域 -->
+        <ContentControl x:Name="MainContent" Grid.Row="1" Margin="20" />
+    </Grid>
+</Window>
